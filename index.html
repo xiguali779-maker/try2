@@ -400,17 +400,19 @@
             const modalMsg = document.getElementById("modalMsg");
             const modalClose = document.getElementById("modalClose");
 
-            const TARGET_NAME = "徐淑萍";
+            const NAME_MAP = {
+                "徐淑萍": { icon: "🌸", msg: "恭喜您，您的小女儿是李若曦" },
+                "李晶":   { icon: "🌸", msg: "恭喜您，您的亲妹妹是李若曦" },
+            };
+            const FALLBACK = { icon: "🥀", msg: "很遗憾，您既不是李若曦的亲妈也不是亲姐！" };
 
-            function showModal(isSuccess) {
-                if (isSuccess) {
-                    modalIcon.textContent = "🌸";
-                    modalMsg.textContent = "恭喜您，您的小女儿是李若曦";
-                    modal.classList.add("modal--success");
-                } else {
-                    modalIcon.textContent = "🥀";
-                    modalMsg.textContent = "很抱歉，您的小女儿不是李若曦";
+            function showModal(result) {
+                modalIcon.textContent = result.icon;
+                modalMsg.textContent = result.msg;
+                if (result === FALLBACK) {
                     modal.classList.remove("modal--success");
+                } else {
+                    modal.classList.add("modal--success");
                 }
                 overlay.classList.add("overlay--visible");
             }
@@ -422,7 +424,7 @@
             function handleSubmit() {
                 const raw = nameInput.value.trim();
                 if (!raw) return;
-                showModal(raw === TARGET_NAME);
+                showModal(NAME_MAP[raw] || FALLBACK);
             }
 
             submitBtn.addEventListener("click", handleSubmit);
